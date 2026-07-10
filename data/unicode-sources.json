@@ -1,0 +1,111 @@
+{
+  "$schema": "./unicode-sources.schema.json",
+  "description": "本プロジェクトが参照する Unicode / Emoji / IVD データの定義ファイル。仕様 URL・バージョン・保存先・用途はすべてここに集約し、スクリプトや README に URL を直書きしない。",
+  "maintenance": [
+    "このファイルは人間が編集する。スクリプトはこのファイルを書き換えない。",
+    "取得日・取得サイズなどの実績は fetch_unicode_data.py が data/unicode/fetch-log.json に自動記録する。",
+    "バージョンを更新する場合は各 source の url / version (および unicode_version 等) を書き換えて fetch_unicode_data.py を再実行する。",
+    "通常ビルド (generate/extract/build/verify) は local に保存済みのファイルだけを読む。ネットワーク取得は fetch_unicode_data.py に分離されている。"
+  ],
+  "field_reference": {
+    "name": "スクリプトがデータを引くための識別子。generate_cluster_data.py / build_font.py / verify_font.py がこの名前で参照し、fetch-log.json のキーにもなるため変更しない。",
+    "url": "取得元 URL。バージョン更新時に書き換える。fetch_unicode_data.py はローカルファイルが存在していても、記録済み URL とここが異なれば再取得する。",
+    "version": "生成物 (cluster-data.json / build-report.json / fetch-log.json) に「どのバージョンのデータから生成したか」を記録するためのラベル。",
+    "local": "ローカル保存先 (プロジェクトルートからの相対パス)。",
+    "usage": "生成処理での用途 (人間向けの説明)。",
+    "required": "fetch_unicode_data.py が使うフラグ。true のデータは取得失敗時にエラー終了し、false は警告のみで続行する。false のデータが未取得の場合、build/verify は該当処理をスキップする。"
+  },
+  "unicode_version": "17.0.0",
+  "emoji_version": "17.0",
+  "ivd_version": "2025-07-14",
+  "sources": [
+    {
+      "name": "UnicodeData",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/UnicodeData.txt",
+      "usage": "割当済みコードポイントの集計",
+      "required": true
+    },
+    {
+      "name": "GraphemeBreakProperty",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakProperty.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/GraphemeBreakProperty.txt",
+      "usage": "UAX #29 Grapheme_Cluster_Break プロパティ。グリフクラス分割と GSUB クラスタ折り畳みルールの主データ",
+      "required": true
+    },
+    {
+      "name": "GraphemeBreakTest",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/GraphemeBreakTest.txt",
+      "usage": "拡張書記素クラスタ分割の公式テストケース。verify_font.py のシェーピング検証に使用",
+      "required": true
+    },
+    {
+      "name": "PropList",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/PropList.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/PropList.txt",
+      "usage": "White_Space プロパティ。空白文字を parrot ではなく空白グリフへマップするために使用",
+      "required": true
+    },
+    {
+      "name": "DerivedCoreProperties",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/DerivedCoreProperties.txt",
+      "usage": "InCB (Indic_Conjunct_Break) による GB9c 対応、Default_Ignorable_Code_Point による検証時の期待値計算",
+      "required": true
+    },
+    {
+      "name": "EmojiData",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-data.txt",
+      "version": "Unicode 17.0.0 (Emoji 17.0)",
+      "local": "data/unicode/emoji-data.txt",
+      "usage": "Extended_Pictographic プロパティ。GB11 (絵文字 ZWJ シーケンス) 用グリフクラスの分割に使用",
+      "required": true
+    },
+    {
+      "name": "EmojiVariationSequences",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-variation-sequences.txt",
+      "version": "Unicode 17.0.0 (Emoji 17.0)",
+      "local": "data/unicode/emoji-variation-sequences.txt",
+      "usage": "絵文字異体字シーケンス (VS15/VS16)。cmap Format 14 の生成と検証に使用",
+      "required": true
+    },
+    {
+      "name": "EmojiSequences",
+      "url": "https://www.unicode.org/Public/17.0.0/emoji/emoji-sequences.txt",
+      "version": "Emoji 17.0",
+      "local": "data/unicode/emoji-sequences.txt",
+      "usage": "RGI 絵文字シーケンス (キーキャップ・国旗・修飾子付き等) の検証データ",
+      "required": true
+    },
+    {
+      "name": "EmojiZwjSequences",
+      "url": "https://www.unicode.org/Public/17.0.0/emoji/emoji-zwj-sequences.txt",
+      "version": "Emoji 17.0",
+      "local": "data/unicode/emoji-zwj-sequences.txt",
+      "usage": "RGI 絵文字 ZWJ シーケンスの検証データ",
+      "required": true
+    },
+    {
+      "name": "StandardizedVariants",
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/StandardizedVariants.txt",
+      "version": "Unicode 17.0.0",
+      "local": "data/unicode/StandardizedVariants.txt",
+      "usage": "標準化された異体字シーケンス。cmap Format 14 の生成と検証に使用",
+      "required": true
+    },
+    {
+      "name": "IVDSequences",
+      "url": "https://www.unicode.org/ivd/data/2025-07-14/IVD_Sequences.txt",
+      "version": "IVD 2025-07-14",
+      "local": "data/unicode/IVD_Sequences.txt",
+      "usage": "漢字の異体字シーケンス (IVS)。cmap Format 14 の生成と検証に使用。取得できない場合は宣言・検証をスキップする",
+      "required": false
+    }
+  ]
+}

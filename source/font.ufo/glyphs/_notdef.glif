@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name=".notdef" format="2">
+	<advance width="1000"/>
+	<note>
+		.notdef の実体は build_font.py がフレーム0の parrot コンポジットへ
+		差し替える。cmap に載らないグリフID経由のフォールバックでも
+		parrot の見た目を保証するため、UFO 上は空でよい。
+	</note>
+	<outline>
+	</outline>
+</glyph>

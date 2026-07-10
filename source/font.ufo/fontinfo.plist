@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>familyName</key>
+	<string>Party Parrot</string>
+	<key>styleName</key>
+	<string>Regular</string>
+	<key>styleMapFamilyName</key>
+	<string>Party Parrot</string>
+	<key>styleMapStyleName</key>
+	<string>regular</string>
+	<key>versionMajor</key>
+	<integer>1</integer>
+	<key>versionMinor</key>
+	<integer>0</integer>
+	<key>copyright</key>
+	<string>Copyright (c) 2026 yabpaseri. Party Parrot artwork derived from Cult of the Party Parrot.</string>
+	<key>unitsPerEm</key>
+	<integer>1000</integer>
+	<key>ascender</key>
+	<integer>900</integer>
+	<key>descender</key>
+	<integer>-100</integer>
+	<key>capHeight</key>
+	<integer>860</integer>
+	<key>xHeight</key>
+	<integer>860</integer>
+	<key>openTypeHheaAscender</key>
+	<integer>900</integer>
+	<key>openTypeHheaDescender</key>
+	<integer>-100</integer>
+	<key>openTypeHheaLineGap</key>
+	<integer>90</integer>
+	<key>openTypeOS2TypoAscender</key>
+	<integer>900</integer>
+	<key>openTypeOS2TypoDescender</key>
+	<integer>-100</integer>
+	<key>openTypeOS2TypoLineGap</key>
+	<integer>90</integer>
+	<key>openTypeOS2WinAscent</key>
+	<integer>900</integer>
+	<key>openTypeOS2WinDescent</key>
+	<integer>100</integer>
+	<key>openTypeOS2WeightClass</key>
+	<integer>400</integer>
+	<key>openTypeOS2WidthClass</key>
+	<integer>5</integer>
+	<key>openTypeOS2VendorID</key>
+	<string>YPSR</string>
+	<!-- OS/2 ulCodePageRange のビット番号。全 Unicode をカバーするので、定義済みの
+	     全コードページを宣言する (31=Symbol は除く)。Word 等は日本語 (bit 17 = cp932)
+	     や中韓のビットが立っているかで「日本語用のフォント」一覧に載せるかを判定する。 -->
+	<key>openTypeOS2CodePageRanges</key>
+	<array>
+		<integer>0</integer>
+		<integer>1</integer>
+		<integer>2</integer>
+		<integer>3</integer>
+		<integer>4</integer>
+		<integer>5</integer>
+		<integer>6</integer>
+		<integer>7</integer>
+		<integer>8</integer>
+		<integer>16</integer>
+		<integer>17</integer>
+		<integer>18</integer>
+		<integer>19</integer>
+		<integer>20</integer>
+		<integer>21</integer>
+		<integer>29</integer>
+		<integer>30</integer>
+		<integer>48</integer>
+		<integer>49</integer>
+		<integer>50</integer>
+		<integer>51</integer>
+		<integer>52</integer>
+		<integer>53</integer>
+		<integer>54</integer>
+		<integer>55</integer>
+		<integer>56</integer>
+		<integer>57</integer>
+		<integer>58</integer>
+		<integer>59</integer>
+		<integer>60</integer>
+		<integer>61</integer>
+		<integer>62</integer>
+		<integer>63</integer>
+	</array>
+	<key>openTypeNameManufacturer</key>
+	<string>yabpaseri</string>
+	<key>openTypeNameManufacturerURL</key>
+	<string>https://github.com/crepidoma/party-parrot-font</string>
+	<key>openTypeNameDesigner</key>
+	<string>yabpaseri</string>
+	<key>openTypeNameDesignerURL</key>
+	<string>https://github.com/crepidoma/party-parrot-font</string>
+	<key>openTypeNameDescription</key>
+	<string>Party Parrot is a joke font with full Unicode coverage that displays every character as a party parrot (COLR/CPAL color glyph). Each extended grapheme cluster, including variation sequences, emoji ZWJ sequences and combining sequences, appears as a single parrot. Frames of the original animation are assigned to consecutive code points in order, so typing consecutive characters makes the parrots dance in sequence.</string>
+	<key>openTypeNameLicense</key>
+	<string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
+	<key>openTypeNameLicenseURL</key>
+	<string>https://openfontlicense.org</string>
+	<key>postscriptFontName</key>
+	<string>PartyParrot-Regular</string>
+	<key>postscriptUnderlinePosition</key>
+	<integer>-150</integer>
+	<key>postscriptUnderlineThickness</key>
+	<integer>50</integer>
+</dict>
+</plist>

@@ -1,0 +1,46 @@
+{
+  "description": "build_font.py のビルド設定。クラスごとの複製グリフ数 (cmap Format 12 圧縮用)・グリフ命名・parrot 描画・出力名をここで管理する。",
+  "run_classes_reference": {
+    "prefix": "複製グリフ名の接頭辞。例: b -> b0000, b0001, ...",
+    "size": "複製グリフ数。連続するコードポイントはこの数ごとに折り返しながら連番グリフへ割り当てられ、cmap Format 12 は折り返しまでを1グループに圧縮できる。大きくすると cmap は小さくなる代わりにグリフ数が増える。",
+    "shape": "parrot: party parrot (COLR カラーグリフ) / space: 送り幅ありの空グリフ / invisible: 幅ゼロの空グリフ"
+  },
+  "output_basename": "PartyParrot-Regular",
+  "ufo": "source/font.ufo",
+  "feature_template": "source/features.fea.tmpl",
+  "advance_width": 1000,
+  "notdef_advance_width": 1000,
+  "parrot": {
+    "gif": "source/parrot.gif",
+    "description": "extract_frames.py の入力 GIF (プロジェクトルート相対) と描画パラメータ。height は em (UPM=1000) 内での parrot の高さ (ベースラインから上に配置)。幅が width_fill_ratio * advance_width を超える場合は幅側に合わせて縮小する。alpha_threshold 未満のアルファを持つピクセルは透明として捨てる。",
+    "height": 860,
+    "width_fill_ratio": 0.94,
+    "alpha_threshold": 128
+  },
+  "run_classes": {
+    "BASE":        { "prefix": "b",   "size": 1024, "shape": "parrot" },
+    "EXTEND":      { "prefix": "ex",  "size": 256,  "shape": "parrot" },
+    "EXTEND_X":    { "prefix": "xn",  "size": 8,    "shape": "parrot" },
+    "LINKER":      { "prefix": "lk",  "size": 20,   "shape": "parrot" },
+    "SPACINGMARK": { "prefix": "sm",  "size": 64,   "shape": "parrot" },
+    "PREPEND":     { "prefix": "pp",  "size": 27,   "shape": "parrot" },
+    "RI":          { "prefix": "ri",  "size": 26,   "shape": "parrot" },
+    "HANG_L":      { "prefix": "hl",  "size": 125,  "shape": "parrot" },
+    "HANG_V":      { "prefix": "hv",  "size": 100,  "shape": "parrot" },
+    "HANG_T":      { "prefix": "ht",  "size": 137,  "shape": "parrot" },
+    "HANG_LV":     { "prefix": "hlv", "size": 1,    "shape": "parrot" },
+    "HANG_LVT":    { "prefix": "hx",  "size": 27,   "shape": "parrot" },
+    "PICT":        { "prefix": "pi",  "size": 512,  "shape": "parrot" },
+    "CONS":        { "prefix": "cn",  "size": 64,   "shape": "parrot" },
+    "CONTROL":     { "prefix": "ct",  "size": 64,   "shape": "invisible" },
+    "WS":          { "prefix": "ws",  "size": 11,   "shape": "space" }
+  },
+  "languagesystems": [
+    "DFLT", "latn", "grek", "cyrl", "armn", "geor", "hebr", "arab", "syrc",
+    "thaa", "nko", "deva", "dev2", "beng", "bng2", "guru", "gur2", "gujr",
+    "gjr2", "orya", "ory2", "taml", "tml2", "telu", "tel2", "knda", "knd2",
+    "mlym", "mlm2", "sinh", "thai", "lao", "tibt", "mymr", "mym2", "khmr",
+    "hang", "kana", "hani", "bopo", "ethi", "cher", "cans", "mong", "olck",
+    "java", "bali", "cham", "tale", "talu", "lana", "tfng", "vai"
+  ]
+}

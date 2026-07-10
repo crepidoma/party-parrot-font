@@ -1,0 +1,103 @@
+# Party Parrot Font - GSUB feature template
+#
+# {{...}} プレースホルダは build_font.py が cluster-data.json と
+# build-config.json から生成した内容で置換する。ルール本体はこのテンプレートで
+# 固定し、グリフクラスの中身だけをデータ駆動で差し込む。
+#
+# 設計 (UAX #29 拡張書記素クラスタの GSUB による近似):
+#   1書記素クラスタの先頭文字だけを parrot として残し、2文字目以降を幅ゼロの
+#   空グリフ (blank 系) へ置換する。blank 系グリフは後続の規則が文脈を
+#   引き継げるように状態 (pict / cons / lnk / hL / hV / hT / ri) を持つ。
+#
+#   PREPEND_COLLAPSE : GB9b  (Prepend x 次のクラスタ開始文字)
+#   HANGUL_COLLAPSE  : GB6-8 (ハングル字母 L/V/T/LV/LVT の結合)
+#   EXTEND_COLLAPSE  : GB9/9a/9c前半 (Extend/SpacingMark/Linker を潰す)
+#   PICT_ZWJ         : GB11  (絵文字 ZWJ シーケンス)
+#   CONJUNCT         : GB9c後半 (インド系文字の結合子クラスタ)
+#   RI_PAIR          : GB12/13 (地域指示記号は2つで1羽)
+#   ZWJ_CLEAN        : GB9   (残った ZWJ を潰す)
+
+{{LANGUAGESYSTEMS}}
+
+{{CLASSES}}
+
+@GC_HANGUL = [@GC_HANG_L @GC_HANG_V @GC_HANG_T @GC_HANG_LV @GC_HANG_LVT];
+@GC_BLANKS = [blank blank.pict blank.cons blank.lnk blank.ri blank.hL blank.hV blank.hT];
+
+# GB9/9a の「クラスタに後続文字を取り込める」文脈 (Control/CR/LF 以外)。
+# 生の ZWJ / ZWNJ は含めない: 置換されずに残った ZWJ/ZWNJ はクラスタ先頭の
+# Default_Ignorable (シェーパーが不可視化する) なので、その直後の結合記号が
+# クラスタの可視代表として parrot のまま残る必要がある。基底に取り込まれた
+# ZWJ/ZWNJ は blank 系グリフに置換済みで、blank は JOINABLE に含まれる。
+@GC_JOINABLE = [@GC_BASE @GC_PICT @GC_CONS @GC_WS @GC_RI @GC_PREPEND @GC_SPACINGMARK @GC_EXTEND @GC_LINKER @GC_HANGUL @GC_BLANKS parrot space];
+
+# GB9b で Prepend を潰してよい「次のクラスタの開始になり得る」文字
+@GC_STARTER = [@GC_BASE @GC_PICT @GC_CONS @GC_WS @GC_RI @GC_PREPEND @GC_HANGUL parrot space];
+
+lookup PREPEND_COLLAPSE {
+	sub @GC_PREPEND' @GC_STARTER by blank;
+} PREPEND_COLLAPSE;
+
+lookup HANGUL_COLLAPSE {
+	sub [@GC_HANG_L blank.hL] @GC_HANG_L' by blank.hL;
+	sub [@GC_HANG_L blank.hL] [@GC_HANG_V @GC_HANG_LV]' by blank.hV;
+	sub [@GC_HANG_L blank.hL] @GC_HANG_LVT' by blank.hT;
+	sub [@GC_HANG_V @GC_HANG_LV blank.hV] @GC_HANG_V' by blank.hV;
+	sub [@GC_HANG_V @GC_HANG_LV blank.hV] @GC_HANG_T' by blank.hT;
+	sub [@GC_HANG_T @GC_HANG_LVT blank.hT] @GC_HANG_T' by blank.hT;
+} HANGUL_COLLAPSE;
+
+lookup EXTEND_COLLAPSE {
+	# GB11 準備: 絵文字の後の GCB=Extend は pict 状態を保つ (SpacingMark は保たない)
+	sub [@GC_PICT blank.pict] [@GC_EXTEND @GC_EXTEND_X @GC_LINKER]' by blank.pict;
+	# GB9c 前半: Consonant ([InCB Extend] | ZWJ)* Linker ... の状態遷移
+	sub [@GC_CONS blank.cons] @GC_LINKER' by blank.lnk;
+	sub blank.lnk [@GC_LINKER @GC_EXTEND]' by blank.lnk;
+	sub blank.lnk @GC_ZWJ' by blank.lnk;
+	sub [@GC_CONS blank.cons] @GC_EXTEND' by blank.cons;
+	sub [@GC_CONS blank.cons] @GC_ZWJ' by blank.cons;
+	# 基底 + 生ZWJ の後の Extend 類 (ZWJ はこの段階では未置換なので2つ遡る)
+	sub @GC_JOINABLE @GC_ZWJ [@GC_EXTEND @GC_EXTEND_X @GC_LINKER @GC_SPACINGMARK]' by blank;
+	# GB9/9a 一般則: それ以外の Extend/Linker/SpacingMark/ZWNJ は無状態で潰す
+	sub @GC_JOINABLE [@GC_EXTEND @GC_EXTEND_X @GC_LINKER @GC_SPACINGMARK]' by blank;
+} EXTEND_COLLAPSE;
+
+lookup PICT_ZWJ {
+	sub [@GC_PICT blank.pict] @GC_ZWJ' @GC_PICT' by blank.pict;
+} PICT_ZWJ;
+
+lookup CONJUNCT {
+	sub blank.lnk @GC_CONS' by blank.cons;
+} CONJUNCT;
+
+lookup RI_PAIR {
+	sub @GC_RI @GC_RI' by blank.ri;
+} RI_PAIR;
+
+lookup ZWJ_CLEAN {
+	sub @GC_JOINABLE @GC_ZWJ' by blank;
+} ZWJ_CLEAN;
+
+feature ccmp {
+	lookup PREPEND_COLLAPSE;
+	lookup HANGUL_COLLAPSE;
+	lookup EXTEND_COLLAPSE;
+	lookup PICT_ZWJ;
+	lookup CONJUNCT;
+	lookup RI_PAIR;
+	lookup ZWJ_CLEAN;
+} ccmp;
+
+# ダミーの GPOS。GPOS を持たないフォントに対して HarfBuzz 等は fallback mark
+# positioning を適用し、結合記号 (gc=Mn) の送り幅をゼロにしてしまう。
+# 孤立した結合記号や制御文字直後の結合記号も1羽で見せたいので、
+# 効果のない位置調整を1つ入れて「位置決めはフォントが担う」と宣言する。
+feature kern {
+	position parrot 0;
+} kern;
+
+# 全グリフを Base クラスとして宣言し、シェーパーが Unicode 一般カテゴリから
+# マーク扱いを合成して送り幅をゼロにするのを防ぐ。
+table GDEF {
+	GlyphClassDef {{GDEF_BASE}}, , , ;
+} GDEF;

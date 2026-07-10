@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="space" format="2">
+	<advance width="1000"/>
+	<note>空白文字用。parrot と同じ送り幅で、輪郭を持たない。</note>
+	<outline>
+	</outline>
+</glyph>

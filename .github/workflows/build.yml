@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Unicode データは unicode-sources.json が変わらない限りキャッシュを再利用する。
+      # キャッシュヒット時、fetch_unicode_data.py は取得済み URL を確認してスキップする。
+      - name: Cache Unicode data
+        uses: actions/cache@v4
+        with:
+          path: data/unicode
+          key: unicode-data-${{ hashFiles('data/unicode-sources.json') }}
+
+      - name: Fetch Unicode data
+        run: python scripts/fetch_unicode_data.py
+
+      - name: Generate cluster data
+        run: python scripts/generate_cluster_data.py
+
+      - name: Extract parrot frames
+        run: python scripts/extract_frames.py
+
+      - name: Build font
+        run: python scripts/build_font.py
+
+      - name: Verify font
+        run: python scripts/verify_font.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PartyParrot-Regular
+          path: |
+            build/PartyParrot-Regular.ttf
+            build/intermediate/build-report.json
+          if-no-files-found: error
+
+  # タグ push (v* 形式) で TTF を GitHub Release に添付する
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PartyParrot-Regular
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Party Parrot Font $GITHUB_REF_NAME" \
+            --generate-notes \
+            PartyParrot-Regular.ttf

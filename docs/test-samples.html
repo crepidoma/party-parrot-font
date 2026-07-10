@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Party Parrot Font - test samples</title>
+<style>
+  @font-face {
+    font-family: "Party Parrot";
+    src: url("../build/PartyParrot-Regular.ttf");
+  }
+  body { font-family: sans-serif; margin: 2rem; background: #fff; color: #222; }
+  h1 { font-size: 1.2rem; }
+  h2 { font-size: 0.95rem; margin: 1.5rem 0 0.3rem; color: #555; }
+  .pp { font-family: "Party Parrot"; line-height: 1.1; }
+  .s72 { font-size: 72px; }
+  .s36 { font-size: 36px; }
+  .s18 { font-size: 18px; }
+  .note { color: #888; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<h1>Party Parrot Font - test samples</h1>
+<p class="note">連続する文字にはアニメの隣接フレームが連番で並ぶ (コンガ)。
+1書記素クラスタ = 1羽。継ぎ目 (横線) が出ないこと。</p>
+
+<h2>連番コンガ (ASCII 連続)</h2>
+<div class="pp s72">abcdefghij</div>
+<div class="pp s72">ABCDEFGHIJ</div>
+
+<h2>日本語・中韓</h2>
+<div class="pp s36">こんにちは、世界。安寧하세요。</div>
+
+<h2>結合文字・ハングル字母 (各1羽)</h2>
+<div class="pp s36">e&#x0301; / &#x1100;&#x1161;&#x11A8; / &#xAC01; / &#x0915;&#x094D;&#x0937;</div>
+
+<h2>絵文字 (ZWJ・修飾子・国旗・キーキャップ 各1羽)</h2>
+<div class="pp s36">&#x1F600; &#x1F44D;&#x1F3FD; &#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;&#x200D;&#x1F466; &#x1F1EF;&#x1F1F5; 1&#xFE0F;&#x20E3; &#x2764;&#xFE0F;&#x200D;&#x1F525;</h2></div>
+
+<h2>異体字シーケンス (各1羽)</h2>
+<div class="pp s36">&#x845B;&#xE0100; &#x8FBB;&#xFE00;</div>
+
+<h2>小サイズ (継ぎ目チェック)</h2>
+<div class="pp s18">abcdefghijklmnopqrstuvwxyz0123456789</div>
+
+<h2>拡大 (エッジ・穴のチェック)</h2>
+<div class="pp" style="font-size:240px">ab</div>
+</body>
+</html>

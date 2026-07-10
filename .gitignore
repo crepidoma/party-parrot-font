@@ -1,0 +1,5 @@
+build/
+data/unicode/
+.venv/
+__pycache__/
+*.pyc

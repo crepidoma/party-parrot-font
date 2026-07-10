@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="blank" format="2">
+	<advance width="0"/>
+	<note>
+		書記素クラスタ内の2文字目以降を GSUB で置換して不可視にするための
+		幅ゼロ空グリフ。制御文字のマップ先にも同形状 (幅0・輪郭なし) を使う。
+	</note>
+	<outline>
+	</outline>
+</glyph>
